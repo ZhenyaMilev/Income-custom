@@ -17,7 +17,7 @@
                     <!-- Summary Header -->
                     <div class="text-center mb-6">
                         <div class="flex items-center justify-between mb-4">
-                            <button @click="showSummary = false" class="p-2 bg-white rounded-lg shadow-sm">
+                            <button @click="showSummary = false; $nextTick(() => lucide.createIcons())" class="p-2 bg-white rounded-lg shadow-sm">
                                 <i data-lucide="chevron-left" class="w-5 h-5"></i>
                             </button>
                             <h1 class="text-2xl font-bold text-gray-800">Общая сводка</h1>
@@ -107,7 +107,7 @@
                                 <span class="font-semibold" x-text="totalProfit + ' грн'"></span>
                             </div>
                         </div>
-                        <button @click="showSummary = true" class="flex items-center space-x-2 mx-auto px-4 py-2 bg-white rounded-lg shadow-sm text-sm text-gray-600 hover:shadow-md transition-shadow">
+                                                    <button @click="showSummary = true; $nextTick(() => lucide.createIcons())" class="flex items-center space-x-2 mx-auto px-4 py-2 bg-white rounded-lg shadow-sm text-sm text-gray-600 hover:shadow-md transition-shadow">
                             <i data-lucide="bar-chart-3" class="w-4 h-4"></i>
                             <span>Общая сводка</span>
                         </button>
@@ -277,7 +277,7 @@
                     </template>
 
                     <!-- Add Button -->
-                    <button @click="showForm = !showForm" class="w-full py-4 bg-gradient-to-r from-blue-500 to-purple-500 text-white rounded-xl font-semibold shadow-lg hover:from-blue-600 hover:to-purple-600 transition-all duration-200 flex items-center justify-center space-x-2">
+                    <button @click="showForm = !showForm; $nextTick(() => lucide.createIcons())" class="w-full py-4 bg-gradient-to-r from-blue-500 to-purple-500 text-white rounded-xl font-semibold shadow-lg hover:from-blue-600 hover:to-purple-600 transition-all duration-200 flex items-center justify-center space-x-2">
                         <i data-lucide="plus" class="w-5 h-5"></i>
                         <span>Добавить запись</span>
                     </button>
@@ -287,6 +287,11 @@
     </div>
 
     <script>
+        // Инициализация иконок после загрузки страницы
+        document.addEventListener('DOMContentLoaded', function() {
+            lucide.createIcons();
+        });
+
         function incomeTracker() {
             return {
                 currentMonth: new Date().getMonth() + 1,
@@ -455,10 +460,16 @@
                     };
                     this.showForm = false;
                     this.saveData();
+                    this.$nextTick(() => lucide.createIcons());
                 },
 
                 startEdit(entry) {
                     this.editingEntry = { ...entry };
+                },
+
+                startEdit(entry) {
+                    this.editingEntry = { ...entry };
+                    this.$nextTick(() => lucide.createIcons());
                 },
 
                 saveEdit() {
@@ -485,11 +496,13 @@
 
                     this.editingEntry = null;
                     this.saveData();
+                    this.$nextTick(() => lucide.createIcons());
                 },
 
                 deleteEntry(entryId, month) {
                     this.allData[month] = this.allData[month].filter(entry => entry.id !== entryId);
                     this.saveData();
+                    this.$nextTick(() => lucide.createIcons());
                 },
 
                 navigateMonth(direction) {
@@ -508,12 +521,14 @@
                             this.currentMonth = this.currentMonth + 1;
                         }
                     }
+                    this.$nextTick(() => lucide.createIcons());
                 },
 
                 goToMonth(month, year) {
                     this.currentMonth = month;
                     this.currentYear = year;
                     this.showSummary = false;
+                    this.$nextTick(() => lucide.createIcons());
                 },
 
                 formatDate(dateString) {
